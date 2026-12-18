@@ -12,6 +12,12 @@ Full-stack implementation using **Java 21 · Spring Boot 4 · Spring AI 2 · Pos
 - **Database:** PostgreSQL (`privacy_assistant`) with AES-256-GCM encryption at rest for personal data assets and immutable audit logging
 - **Frontend:** React 18 (Vite), Tailwind CSS, Chart.js, Axios
 
+## Project Structure
+- `src/main/java` — Java Spring Boot + Spring AI + Differential Privacy backend
+- `src/main/resources` — Spring Boot YAML profiles & Flyway PostgreSQL migrations
+- `src/main/webapp` — React.js + Tailwind CSS + Chart.js frontend
+- `src/test/java` — Backend JUnit & integration tests
+
 ## Running in VS Code
 1. Open this folder in VS Code (recommended extensions are listed in `.vscode/extensions.json`).
 2. Ensure PostgreSQL is running:
@@ -21,20 +27,18 @@ Full-stack implementation using **Java 21 · Spring Boot 4 · Spring AI 2 · Pos
    - `Backend (Local Privacy Engine)`
    - `Backend (Gemini Profile)` (set `GEMINI_API_KEY` in environment)
    - `Backend (Ollama Local Profile)` (run `ollama serve && ollama pull llama3.2`)
-   Or from terminal:
+   Or from the project root terminal:
    ```bash
-   cd backend
    ./mvnw spring-boot:run
    ```
 4. Start the **Frontend**:
    ```bash
-   cd frontend
+   cd src/main/webapp
    npm run dev
    ```
 5. Open `http://localhost:5173` and sign in or create a new account.
 
 ## Running Tests
 ```bash
-cd backend
 ./mvnw test
 ```
