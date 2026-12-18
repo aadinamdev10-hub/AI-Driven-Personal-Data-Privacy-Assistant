@@ -1,0 +1,17 @@
+spring:
+  ai:
+    chat:
+      client:
+        enabled: false
+    model:
+      chat: none
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+
+app:
+  ai:
+    provider: local

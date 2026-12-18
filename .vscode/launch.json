@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Backend (Local Privacy Engine)",
+      "request": "launch",
+      "mainClass": "com.privacyassistant.AiPrivacyAssistantApplication",
+      "projectName": "privacy-assistant-backend",
+      "args": "--spring.profiles.active=local",
+      "env": {
+        "DB_URL": "jdbc:postgresql://localhost:5432/privacy_assistant",
+        "DB_USERNAME": "aadinamdev",
+        "DB_PASSWORD": ""
+      }
+    },
+    {
+      "type": "java",
+      "name": "Backend (Gemini Profile)",
+      "request": "launch",
+      "mainClass": "com.privacyassistant.AiPrivacyAssistantApplication",
+      "projectName": "privacy-assistant-backend",
+      "args": "--spring.profiles.active=gemini",
+      "env": {
+        "DB_URL": "jdbc:postgresql://localhost:5432/privacy_assistant",
+        "DB_USERNAME": "aadinamdev",
+        "DB_PASSWORD": "",
+        "GEMINI_API_KEY": "${env:GEMINI_API_KEY}"
+      }
+    },
+    {
+      "type": "java",
+      "name": "Backend (Ollama Local Profile)",
+      "request": "launch",
+      "mainClass": "com.privacyassistant.AiPrivacyAssistantApplication",
+      "projectName": "privacy-assistant-backend",
+      "args": "--spring.profiles.active=ollama",
+      "env": {
+        "DB_URL": "jdbc:postgresql://localhost:5432/privacy_assistant",
+        "DB_USERNAME": "aadinamdev",
+        "DB_PASSWORD": "",
+        "OLLAMA_BASE_URL": "http://localhost:11434"
+      }
+    }
+  ]
+}
